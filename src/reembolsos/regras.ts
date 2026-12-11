@@ -3,7 +3,11 @@ import type { Categoria, NovoPedido } from "./tipos.ts";
 const CATEGORIAS: Categoria[] = ["alimentacao", "transporte", "hospedagem", "quilometragem"];
 const LIMITE_UMA_APROVACAO = 50_000;
 const PRAZO_DIAS = 30;
-const CENTAVOS_POR_KM = 120;
+// origem: proposta v1.1 (tabela PF-07), 12/08/2026; mantido por Marta Ribeiro no e-mail de 18/09/2026
+const CENTAVOS_POR_KM_ATE_OUTUBRO_2026 = 120;
+// origem: Marta Ribeiro, e-mail de 18/09/2026, item 1 (o valor e a data em que começa)
+const CENTAVOS_POR_KM = 135;
+const INICIO_DO_KM_ATUAL = "2026-11-01";
 const TETO_ALIMENTACAO_DIA = 9_000;
 
 export type Recusa =
@@ -19,8 +23,16 @@ export function diasEntre(de: string, ate: string): number {
 }
 
 export function valorDoPedido(novo: NovoPedido): number {
-  if (novo.categoria === "quilometragem") return (novo.km ?? 0) * CENTAVOS_POR_KM;
+  if (novo.categoria === "quilometragem") {
+    const centavosPorKm = diasEntre(INICIO_DO_KM_ATUAL, novo.dataDespesa) >= 0 ? CENTAVOS_POR_KM : CENTAVOS_POR_KM_ATE_OUTUBRO_2026;
+    return arredondar((novo.km ?? 0) * centavosPorKm);
+  }
   return novo.valor ?? 0;
+}
+
+/** Para o centavo mais próximo. O toFixed descarta a imprecisão da multiplicação (um 0,5 que vira 0,4999…). */
+function arredondar(centavos: number): number {
+  return Math.round(Number(centavos.toFixed(6)));
 }
 
 export function validar(novo: NovoPedido, hoje: string): Recusa | null {

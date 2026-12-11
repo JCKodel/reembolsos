@@ -11,6 +11,34 @@ function pedido(repo: Repositorio, valor: number) {
   return r.valor;
 }
 
+function pedidoDeKm(repo: Repositorio, km: number) {
+  const novo = { colaborador: "ana", categoria: "quilometragem", descricao: "visita", km, dataDespesa: "2026-11-01" } as const;
+  const r = criar(repo, novo, "2026-11-05T12:00:00Z");
+  assert.ok(r.ok);
+  return r.valor;
+}
+
+test("km: despesa de 01/11, 370 km = R$ 499,50 e só o gestor aprova", () => {
+  const repo = new Repositorio();
+  const p = pedidoDeKm(repo, 370);
+  assert.equal(p.valor, 49_950);
+  const r = aprovar(repo, p.id, "bruno", "gestor", "2026-11-05T13:00:00Z");
+  assert.ok(r.ok);
+  assert.equal(r.valor.situacao, "aprovado");
+});
+
+test("km: despesa de 01/11, 371 km = R$ 500,85 e vai também ao financeiro", () => {
+  const repo = new Repositorio();
+  const p = pedidoDeKm(repo, 371);
+  assert.equal(p.valor, 50_085);
+  const r1 = aprovar(repo, p.id, "bruno", "gestor", "2026-11-05T13:00:00Z");
+  assert.ok(r1.ok);
+  assert.equal(r1.valor.situacao, "aguardando-financeiro");
+  const r2 = aprovar(repo, p.id, "dora", "financeiro", "2026-11-05T14:00:00Z");
+  assert.ok(r2.ok);
+  assert.equal(r2.valor.situacao, "aprovado");
+});
+
 test("até R$ 500 o gestor aprova sozinho", () => {
   const repo = new Repositorio();
   const p = pedido(repo, 50_000);

@@ -8,6 +8,43 @@ test("quilometragem vira valor pelos km", () => {
   assert.equal(valorDoPedido({ colaborador: "ana", categoria: "quilometragem", descricao: "visita", km: 100, dataDespesa: hoje }), 12_000);
 });
 
+const kmEm = (dataDespesa: string, km: number) =>
+  ({ colaborador: "ana", categoria: "quilometragem", descricao: "visita", km, dataDespesa }) as const;
+
+test("km: despesa de 31/10 registrada em 05/11, 100 km = R$ 120,00", () => {
+  const novo = kmEm("2026-10-31", 100);
+  assert.equal(validar(novo, "2026-11-05"), null);
+  assert.equal(valorDoPedido(novo), 12_000);
+});
+
+test("km: despesa de 01/11 registrada em 05/11, 100 km = R$ 135,00", () => {
+  const novo = kmEm("2026-11-01", 100);
+  assert.equal(validar(novo, "2026-11-05"), null);
+  assert.equal(valorDoPedido(novo), 13_500);
+});
+
+test("km: despesa de 31/10 registrada em 30/11 (30º dia) é aceita a R$ 120,00", () => {
+  const novo = kmEm("2026-10-31", 100);
+  assert.equal(validar(novo, "2026-11-30"), null);
+  assert.equal(valorDoPedido(novo), 12_000);
+});
+
+test("km: despesa de 31/10 registrada em 01/12 é recusada, fora-do-prazo", () => {
+  assert.deepEqual(validar(kmEm("2026-10-31", 100), "2026-12-01"), { motivo: "fora-do-prazo", dias: 31 });
+});
+
+test("km: despesa de 01/11 registrada em 05/11, 10,5 km = R$ 14,18", () => {
+  const novo = kmEm("2026-11-01", 10.5);
+  assert.equal(validar(novo, "2026-11-05"), null);
+  assert.equal(valorDoPedido(novo), 1_418);
+});
+
+test("km: meio centavo sempre sobe, sem erro de ponto flutuante", () => {
+  for (let decimos = 1; decimos <= 20_000; decimos++) {
+    assert.equal(valorDoPedido(kmEm("2026-11-01", decimos / 10)), Math.floor((decimos * 135 + 5) / 10), `${decimos / 10} km`);
+  }
+});
+
 test("despesa com mais de 30 dias é recusada", () => {
   const r = validar({ colaborador: "ana", categoria: "transporte", descricao: "táxi", valor: 5_000, dataDespesa: "2026-09-01" }, hoje);
   assert.deepEqual(r, { motivo: "fora-do-prazo", dias: 34 });

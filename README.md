@@ -4,7 +4,7 @@ API de pedidos de reembolso de despesas. É um projeto de exemplo, para praticar
 
 ```
 npm start      # sobe em http://localhost:3000
-npm test       # 13 testes
+npm test       # 22 testes
 ```
 
 Requer Node 24.4 ou mais novo (roda TypeScript direto, sem build e sem `npm install`).

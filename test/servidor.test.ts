@@ -31,6 +31,22 @@ test("cria, lista e aprova um pedido pela API", async () => {
   assert.equal((await aprovado.json()).situacao, "aprovado");
 });
 
+test("km pela API: despesa de 01/11 registrada em 05/11, 100 km = R$ 135,00", async () => {
+  const emNovembro = criarServidor(() => "2026-11-05T12:00:00Z");
+  await new Promise<void>((ok) => emNovembro.listen(0, ok));
+  try {
+    const r = await fetch(`http://localhost:${(emNovembro.address() as AddressInfo).port}/pedidos`, {
+      method: "POST",
+      headers: como("ana", "colaborador"),
+      body: JSON.stringify({ categoria: "quilometragem", descricao: "visita a cliente", km: 100, dataDespesa: "2026-11-01" }),
+    });
+    assert.equal(r.status, 201);
+    assert.equal((await r.json()).valor, 13_500);
+  } finally {
+    emNovembro.close();
+  }
+});
+
 test("pedido fora do prazo volta 422 com o motivo", async () => {
   const r = await fetch(`${base}/pedidos`, {
     method: "POST",
