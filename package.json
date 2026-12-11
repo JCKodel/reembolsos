@@ -1,0 +1,14 @@
+{
+  "name": "reembolsos",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "API de pedidos de reembolso de despesas",
+  "engines": {
+    "node": ">=24.4"
+  },
+  "scripts": {
+    "start": "node src/servidor.ts",
+    "test": "node --test"
+  }
+}

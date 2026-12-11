@@ -1,0 +1,23 @@
+From: Marta Ribeiro <marta.ribeiro@grupoaurora.example>
+To: sistemas@grupoaurora.example
+Date: Fri, 18 Sep 2026 16:42:00 -0300
+Subject: Reembolsos: km e a =?utf-8?q?exporta=C3=A7=C3=A3o?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Pessoal,
+
+Duas coisas que decidimos na reuni=C3=A3o de ontem:
+
+1. A tabela de quilometragem foi revisada: a partir de 01/11/2026 passamos a =
+pagar R$ 1,35 por km. Despesas com data anterior a 01/11 continuam a R$ 1,20.
+2. Enquanto a integra=C3=A7=C3=A3o com o ERP n=C3=A3o sai, precisamos de um j=
+eito de tirar a lista dos pedidos aprovados no m=C3=AAs, com colaborador, cat=
+egoria e valor, para o lan=C3=A7amento manual. Pode ser um endpoint simples; =
+o formato combinamos depois.
+
+O limite de R$ 500 para a segunda aprova=C3=A7=C3=A3o continua igual.
+
+Abra=C3=A7o,
+Marta
