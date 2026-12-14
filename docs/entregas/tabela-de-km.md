@@ -32,4 +32,4 @@ Os testes atuais usam outubro e continuam valendo R$ 1,20.
 ## 4. Respostas
 
 1. Pedidos já registrados não são recalculados. (Marta)
-2. Fração de centavo arredonda para o centavo mais próximo: 10,5 km dão R$ 14,18. (Marta)
+2. Fração de centavo arredonda para o centavo mais próximo, e meio centavo sobe: 10,5 km dão R$ 14,175, que viram R$ 14,18. (Marta)
